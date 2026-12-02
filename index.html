@@ -3,205 +3,139 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
     <link href="style.css" rel="stylesheet" />
-
-    <title>Pizzaria Gulas</title>
+    <title>Pizzaria Gula</title>
   </head>
   <body>
 
-  <!-- HEADER>
-   <header class="header">
-    <a href="#" class="logo">
-    <img src="images/logogulas.jpeg" alt="logo da Pizzaria Gulas">
-    </a>
+    <!-- HEADER -->
+    <header class="header">
+      <a href="#home" class="logo">
+        <img src="images/logogulas.jpeg" alt="Logo da Pizzaria Gula" />
+      </a>
 
-    <nav class="navbar">
-      <a href="#home">Home</a>
-      <a href="#about">Sobre</a>
-      <a href="#menu">Menu</a>
-      <a href="#products">Promoções</a>
-      <a href="#review">Avaliações</a>
-    </nav>
-    <div class="icons">
-      <div><ion-icon name="person"></ion-icon></div>
-      <div><ion-icon name="search"></ion-icon></div>
-      <div><ion-icon name="cart"></ion-icon></div>
-      <div id="menu-btn"><ion-icon name="menu"></ion-icon></div>
+      <nav class="navbar" id="navbar">
+        <a href="#home">Home</a>
+        <a href="#about">Sobre</a>
+        <a href="#menu">Menu</a>
+        <a href="#como-pedir">Como pedir</a>
+        <a href="#cart">Carrinho</a>
+        <a href="#review">Avaliações</a>
+      </nav>
+
+      <div class="icons">
+        <div class="cart-link">
+          <a href="#cart" aria-label="Ir para o carrinho">
+            <ion-icon name="cart"></ion-icon>
+            <span class="cart-count" id="cart-count">0</span>
+          </a>
+        </div>
+        <div id="menu-btn" aria-label="Abrir menu"><ion-icon name="menu"></ion-icon></div>
+      </div>
+    </header>
+
+    <!-- BOTÃO FLUTUANTE DO WHATSAPP -->
+    <div class="caixa-link-whatsapp">
+      <a href="https://wa.me/5562998593820?text=Ol%C3%A1%2C%20gostaria%20de%20fazer%20um%20pedido!"
+         class="link-whatsapp" target="_blank" rel="noopener" aria-label="Fale conosco pelo WhatsApp">
+        <img src="images/whatsapp.png" alt="WhatsApp" />
+      </a>
     </div>
 
-    <div class ="caixa-link-whatsapp">
-    <a href= https://wa.me/5562998593820?text=ol%C3%A1%20preciso%20de%20uma%20cota%C3%A7%C3%A3o" 
-    class="link-whatsapp">
-        <img src="./IMG/whatsapp.png"  />
-    </a>
-</div>
-
-   </header>
-
-   <!-- HOME -->
+    <!-- HOME -->
     <section class="home" id="home">
-
       <div class="content">
-        <h3>Bem vindo(a) à Pizzaria Gulas</h3>
+        <h3>Bem-vindo(a) à Pizzaria Gula</h3>
         <p>Descubra o sabor autêntico das nossas pizzas artesanais, preparadas com ingredientes frescos e de alta qualidade. Venha experimentar uma experiência gastronômica inesquecível!</p>
-        <a href="#" class="btn">Faça seu pedido</a>
+        <p class="horario">Aberto das 12h às 2h &bull; Delivery e retirada</p>
+        <a href="https://wa.me/5562998593820?text=Ol%C3%A1%2C%20gostaria%20de%20fazer%20um%20pedido!"
+           class="btn" target="_blank" rel="noopener">Faça seu pedido</a>
       </div>
     </section>
 
     <!-- ABOUT -->
-     <section class="about" id="about">
+    <section class="about" id="about">
       <h1 class="heading"><span>Sobre</span> nós</h1>
 
       <div class="row">
-      <div class="image">
-        <img src="images/logogulas.jpeg" alt="Pizzaria em uma esquina">
-      </div>
-
-      <div class="content">
-        <h3>O que torna a Pizzaria Gulas única?</h3>
-        <p>Na Pizzaria Gulas, não é apenas sobre pizza – é sobre criar experiências memoráveis. Fundada com a paixão por comida de qualidade e um compromisso com a excelência, nossa pizzaria combina tradição e inovação para oferecer o melhor em cada fatia.
-        </p>
-        <p>Nossos ingredientes são cuidadosamente selecionados para garantir frescor e sabor. Usamos técnicas de preparo artesanais para criar massas incrivelmente leves e crocantes, e nossos molhos são feitos a partir de tomates frescos e especiarias únicas.
-        </p>
-
-        <a href="#" class="btn">Saiba mais</a>
-      </div>
-      </div>
-     </section>
-
-     <!-- MENU -->
-      <section class="menu" id="menu">
-        <h1 class="heading"><span>Nosso</span> menu</h1>
-
-        <div class="box-container">
-          <div class="box">
-            <img src="images/pizza_item_1.jpg" alt="Explosão de Pepperoni">
-            <h3>Explosão de Pepperoni</h3>
-            <div class="price"> R$55.99 <span>60.99</span></div>
-            <a href="#" class="btn">Adicionar ao carrinho</a>
-          </div>
-
-          <div class="box">
-            <img src="images/pizza_item_2.jpg" alt="Aventuras Vegetais">
-            <h3>Aventuras Vegetais</h3>
-            <div class="price"> R$45.99 <span>60.99</span></div>
-            <a href="#" class="btn">Adicionar ao carrinho</a>
-          </div>
-
-          <div class="box">
-            <img src="images/pizza_item_3.jpg" alt="Mediterrânea Delícia">
-            <h3>Mediterrânea Delícia</h3>
-            <div class="price"> R$75.99 <span>80.99</span></div>
-            <a href="#" class="btn">Adicionar ao carrinho</a>
-          </div>
-
-          <div class="box">
-            <img src="images/pizza_item_4.jpg" alt="Pomodoro do Campo">
-            <h3>Pomodoro do Campo</h3>
-            <div class="price"> R$45.99 <span>50.99</span></div>
-            <a href="#" class="btn">Adicionar ao carrinho</a>
-          </div>
-
-          <div class="box">
-            <img src="images/pizza_item_5.jpg" alt="Lusitana Colorida">
-            <h3>Lusitana Colorida</h3>
-            <div class="price"> R$55.99 <span>60.99</span></div>
-            <a href="#" class="btn">Adicionar ao carrinho</a>
-          </div>
-
-          <div class="box">
-            <img src="images/pizza_item_6.jpg" alt="Saborosa Lava">
-            <h3>Saborosa Lava</h3>
-            <div class="price"> R$85.99 <span>100.99</span></div>
-            <a href="#" class="btn">Adicionar ao carrinho</a>
-          </div>
+        <div class="image">
+          <img src="images/sobre.jpg" alt="Ilustração de uma pizzaria de esquina com pizzas, ingredientes e pedido pelo celular" />
         </div>
-      </section>
 
-      <!-- PRODUCTS / PROMOÇÕES -->
-       <section class="products" id="products">
-        <h1 class="heading">Combos e <span>promoções</span></h1>
-        <div class="box-container">
-          <div class="box">
-            <div class="icons">
-              <a href="#menu"><ion-icon name="cart"></ion-icon></a>
-              <a href="#"><ion-icon name="heart"></ion-icon></a>
-              <a href="#"><ion-icon name="eye"></ion-icon></a>
-            </div>
-
-            <div class="image">
-              <img src="images/promo_1.jpg" alt="pizza com coca-cola">
-            </div>
-
-            <div class="content">
-              <h3>Pizza + Refrigerante 2L</h3>
-              <div class="stars">
-                <i><ion-icon name="star"></ion-icon></i>
-                <i><ion-icon name="star"></ion-icon></i>
-                <i><ion-icon name="star"></ion-icon></i>
-                <i><ion-icon name="star"></ion-icon></i>
-              </div>
-            <div class="price">R$65.00 <span>a partir</span></div>
-          </div>
-          </div>
-          <div class="box">
-            <div class="icons">
-              <a href="#menu"><ion-icon name="cart"></ion-icon></a>
-              <a href="#"><ion-icon name="heart"></ion-icon></a>
-              <a href="#"><ion-icon name="eye"></ion-icon></a>
-            </div>
-
-            <div class="image">
-              <img src="images/promo_2.jpg" alt="pizza com lata de Pepsi">
-            </div>
-
-            <div class="content">
-              <h3>Pizza + Refrigerante 350ml</h3>
-              <div class="stars">
-                <i><ion-icon name="star"></ion-icon></i>
-                <i><ion-icon name="star"></ion-icon></i>
-                <i><ion-icon name="star"></ion-icon></i>
-                <i><ion-icon name="star"></ion-icon></i>
-                <i><ion-icon name="star"></ion-icon></i>
-              </div>
-            <div class="price">R$50.00 <span>a partir</span></div>
-          </div>
-          </div>
-          <div class="box">
-            <div class="icons">
-              <a href="#menu"><ion-icon name="cart"></ion-icon></a>
-              <a href="#"><ion-icon name="heart"></ion-icon></a>
-              <a href="#"><ion-icon name="eye"></ion-icon></a>
-            </div>
-
-            <div class="image">
-              <img src="images/promo_3.jpg" alt="pizza com Refrigerante 600ml">
-            </div>
-
-            <div class="content">
-              <h3>Pizza + Refrigerante 600ml</h3>
-              <div class="stars">
-                <i><ion-icon name="star"></ion-icon></i>
-                <i><ion-icon name="star"></ion-icon></i>
-                <i><ion-icon name="star"></ion-icon></i>
-                <i><ion-icon name="star"></ion-icon></i>
-                <i><ion-icon name="star-half"></ion-icon></i>
-              </div>
-            <div class="price">R$55.00 <span>a partir</span></div>
-          </div>
-          </div>
+        <div class="content">
+          <h3>O que torna a Pizzaria Gula única?</h3>
+          <p>Na Pizzaria Gula, não é apenas sobre pizza, é sobre criar experiências memoráveis. Fundada com a paixão por comida de qualidade e um compromisso com a excelência, nossa pizzaria combina tradição e inovação para oferecer o melhor em cada fatia.</p>
+          <p>Nossos ingredientes são cuidadosamente selecionados para garantir frescor e sabor. Usamos técnicas de preparo artesanais para criar massas leves e crocantes, e nossos molhos são feitos a partir de tomates frescos e especiarias únicas.</p>
+          <a href="#menu" class="btn">Ver o menu</a>
         </div>
-       </section>
-    
-        <!-- REVIEW / AVALIAÇÕES -->
-      <section class="review" id="review">
-        <h1 class="heading">O que nossos <span>clientes dizem</span></h1>
+      </div>
+    </section>
 
-        <div class="box-container">
-          <div class="box">
-          <p>Etiam lectus lectus, rhoncus at sapien at, viverra gravida mi. Aenean posuere mauris id magna ullamcorper facilisis. Donec a purus nisi. Curabitur at risus efficitur, ultrices leo id, elementum justo. Praesent non mauris neque. Donec porta cursus enim ac eleifend.</p>
-          <img class="user" src="images/cliente_1.jpg" alt="foto de uma pessoa">
+    <!-- MENU -->
+    <section class="menu" id="menu">
+      <h1 class="heading"><span>Nosso</span> cardápio</h1>
+
+      <div class="tabs" id="menu-tabs" role="tablist" aria-label="Categorias do cardápio"></div>
+      <div class="menu-panel" id="menu-panel" role="tabpanel"></div>
+    </section>
+
+    <!-- COMO PEDIR -->
+    <section class="how" id="como-pedir">
+      <h1 class="heading">Como fazer <span>seu pedido</span></h1>
+
+      <div class="steps">
+        <div class="step">
+          <span class="step-num">1</span>
+          <p>Escolha o tamanho da sua pizza e os sabores.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">2</span>
+          <p>Escolha sua borda recheada, bebida e adicionais.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">3</span>
+          <p>Escolha se quer receber em casa ou fazer a retirada.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">4</span>
+          <p>Escolha a forma de pagamento.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CARRINHO -->
+    <section class="cart" id="cart">
+      <h1 class="heading">Seu <span>carrinho</span></h1>
+
+      <div class="cart-box">
+        <div id="cart-items"></div>
+        <div class="cart-options">
+          <fieldset class="delivery">
+            <legend>Como quer receber?</legend>
+            <label><input type="radio" name="delivery" value="Entrega" checked /> Entrega</label>
+            <label><input type="radio" name="delivery" value="Retirada" /> Retirada</label>
+          </fieldset>
+
+          <label for="cart-notes" class="cart-label">Observações</label>
+          <textarea id="cart-notes" rows="3" placeholder="Borda recheada, adicionais, forma de pagamento, troco, endereço de entrega..."></textarea>
+        </div>
+
+        <div class="cart-total">Total: <span id="cart-total">R$ 0,00</span></div>
+        <div class="cart-actions">
+          <a href="#" id="checkout" class="btn" target="_blank" rel="noopener">Finalizar pedido no WhatsApp</a>
+          <button type="button" id="clear-cart" class="btn btn-outline">Limpar carrinho</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- REVIEW / AVALIAÇÕES -->
+    <section class="review" id="review">
+      <h1 class="heading">O que nossos <span>clientes dizem</span></h1>
+
+      <div class="box-container">
+        <div class="box">
+          <p>Pizza de massa leve e bem crocante, chegou quentinha e no horário combinado. Já virou a pedida da família no fim de semana.</p>
+          <img class="user" src="images/cliente_1.jpg" alt="Foto do cliente Alon Pinheiro" />
           <h3>Alon Pinheiro</h3>
           <div class="stars">
             <i><ion-icon name="star"></ion-icon></i>
@@ -210,13 +144,11 @@
             <i><ion-icon name="star"></ion-icon></i>
             <i><ion-icon name="star-half"></ion-icon></i>
           </div>
-          </div>
         </div>
 
-        <div class="box-container">
-          <div class="box">
-          <p>Etiam lectus lectus, rhoncus at sapien at, viverra gravida mi. Aenean posuere mauris id magna ullamcorper facilisis. Donec a purus nisi. Curabitur at risus efficitur, ultrices leo id, elementum justo. Praesent non mauris neque. Donec porta cursus enim ac eleifend.</p>
-          <img class="user" src="images/cliente_2.jpg" alt="foto de uma pessoa">
+        <div class="box">
+          <p>Recheio generoso e ingredientes frescos. O combo com refrigerante 2L é ótimo para dividir e o preço vale muito a pena.</p>
+          <img class="user" src="images/cliente_2.jpg" alt="Foto do cliente João Lira" />
           <h3>João Lira</h3>
           <div class="stars">
             <i><ion-icon name="star"></ion-icon></i>
@@ -225,75 +157,63 @@
             <i><ion-icon name="star"></ion-icon></i>
             <i><ion-icon name="star"></ion-icon></i>
           </div>
-          </div>
         </div>
 
-        <div class="box-container">
-          <div class="box">
-          <p>Etiam lectus lectus, rhoncus at sapien at, viverra gravida mi. Aenean posuere mauris id magna ullamcorper facilisis. Donec a purus nisi. Curabitur at risus efficitur, ultrices leo id, elementum justo. Praesent non mauris neque. Donec porta cursus enim ac eleifend.</p>
-          <img class="user" src="images/cliente_3.jpg" alt="foto de uma pessoa">
+        <div class="box">
+          <p>Atendimento rápido pelo WhatsApp e pedido sempre certo. A Saborosa Lava é maravilhosa, recomendo demais.</p>
+          <img class="user" src="images/cliente_3.jpg" alt="Foto do cliente Daniel Porto" />
           <h3>Daniel Porto</h3>
           <div class="stars">
             <i><ion-icon name="star"></ion-icon></i>
             <i><ion-icon name="star"></ion-icon></i>
             <i><ion-icon name="star"></ion-icon></i>
+            <i><ion-icon name="star"></ion-icon></i>
             <i><ion-icon name="star-half"></ion-icon></i>
           </div>
-          </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- FOOTER / RODAPÉ -->
-       <footer class="footer">
-        <div class="container">
-          <div class="footer-col">
-            <h4 class="heading-footer">Pizza<span>Hash</span></h4>
-            <ul>
-              <li>
-                <a href="#about">Sobre nós</a>
-              </li>
-              <li>
-                <a href="#menu">Menu</a>
-              </li>
-              <li>
-                <a href="#">Política de privacidade</a>
-              </li>
-              <li>
-                <a href="#">Termos de serviço</a>
-              </li>
-            </ul>
-          </div>
-          <div class="footer-col">
-            <h4 class="heading-footer">Obtenha <span>Ajuda</span></h4>
-            <ul>
-              <li>
-                <a href="#">FAQ</a>
-              </li>
-              <li>
-                <a href="#menu">Devoluções</a>
-              </li>
-              <li>
-                <a href="#">Opções de pagamento</a>
-              </li>
-            </ul>
-          </div>
-          <div class="footer-col">
-            <h4 class="heading-footer">Siga<span>-nos</span></h4>
-            <div class="social-links">
-              <a href="#"><ion-icon name="logo-facebook"></ion-icon></a>
-              <a href="#"><ion-icon name="logo-instagram"></ion-icon></a>
-              <a href="#"><ion-icon name="logo-twitter"></ion-icon></a>
-              <a href="#"><ion-icon name="logo-linkedin"></ion-icon></a>
-            </div>
-          </div>
-          </div>
+    <!-- FOOTER / RODAPÉ -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-col">
+          <h4 class="heading-footer">Pizzaria <span>Gula</span></h4>
+          <ul>
+            <li><a href="#about">Sobre nós</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#como-pedir">Como pedir</a></li>
+          </ul>
+        </div>
 
-          <div class="footer-bottom">
-            <p>&copy; 2026 Pizzaria Gulas. Todos os direitos reservados.</p>
-          </div>
-       </footer>
+        <div class="footer-col">
+          <h4 class="heading-footer">Fale <span>conosco</span></h4>
+          <ul>
+            <li>
+              <a href="https://wa.me/5562998593820?text=Ol%C3%A1%2C%20gostaria%20de%20fazer%20um%20pedido!" target="_blank" rel="noopener">WhatsApp</a>
+            </li>
+            <li><a href="#cart">Meu carrinho</a></li>
+            <li>Aberto das 12h às 2h</li>
+            <li>Delivery e retirada</li>
+          </ul>
+        </div>
 
-      <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
-      <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+        <div class="footer-col">
+          <h4 class="heading-footer">Siga<span>-nos</span></h4>
+          <div class="social-links">
+            <a href="https://instagram.com/pizzariagula_" target="_blank" rel="noopener" aria-label="Instagram da Pizzaria Gula"><ion-icon name="logo-instagram"></ion-icon></a>
+          </div>
+          <p class="insta-handle">@pizzariagula_</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Pizzaria Gula. Todos os direitos reservados.</p>
+      </div>
+    </footer>
+
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <script src="script.js"></script>
   </body>
 </html>
