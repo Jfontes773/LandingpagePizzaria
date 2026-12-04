@@ -158,6 +158,26 @@ function headHtml(cat) {
     </div>`;
 }
 
+const isSweet = (item) => item.cat === 'doces';
+
+// opções do 2º sabor: salgadas com salgadas e doces com doces
+function halfOptionsHtml(item) {
+  const others = ITEMS.filter((i) => i.tier && i.id !== item.id && isSweet(i) === isSweet(item));
+  const groups = CATEGORIES.filter((c) => others.some((o) => o.cat === c.id));
+  return (
+    '<option value="" selected disabled>Escolha o 2º sabor</option>' +
+    groups
+      .map(
+        (c) =>
+          `<optgroup label="${c.tab}">${others
+            .filter((o) => o.cat === c.id)
+            .map((o) => `<option value="${o.id}">${o.num}. ${escapeHtml(o.name)}</option>`)
+            .join('')}</optgroup>`
+      )
+      .join('')
+  );
+}
+
 function itemHtml(item) {
   const isPizza = Boolean(item.tier);
   const title = isPizza
@@ -165,9 +185,17 @@ function itemHtml(item) {
     : escapeHtml(item.name);
 
   const select = isPizza
-    ? `<select aria-label="Tamanho de ${escapeHtml(item.name)}">
+    ? `<select class="size-select" aria-label="Tamanho de ${escapeHtml(item.name)}">
          ${SIZES.map((s) => `<option value="${s.key}"${s.key === 'G' ? ' selected' : ''}>${s.label}</option>`).join('')}
        </select>`
+    : '';
+
+  const half = isPizza
+    ? `<div class="half">
+         <label class="half-toggle"><input type="checkbox" class="half-check" /> Dividir em 2 sabores (meio a meio)</label>
+         <select class="half-select" aria-label="Segundo sabor" hidden>${halfOptionsHtml(item)}</select>
+         <small class="half-note" hidden>Vale o preço do sabor mais caro.</small>
+       </div>`
     : '';
 
   const price = isPizza ? TIERS[item.tier].G : item.price;
@@ -186,6 +214,7 @@ function itemHtml(item) {
           ${item.desc ? `<p>${escapeHtml(item.desc)}</p>` : ''}
         </div>
       </div>
+      ${half}
       <div class="item-buy">
         ${select}
         <span class="item-price">${brl(price)}</span>
@@ -213,13 +242,36 @@ tabsEl.addEventListener('click', (e) => {
   if (tab) renderPanel(tab.dataset.cat);
 });
 
-// troca de tamanho atualiza o preço do cartão
-panelEl.addEventListener('change', (e) => {
-  const select = e.target.closest('select');
-  if (!select) return;
-  const card = select.closest('.item');
+// preço do cartão: tamanho escolhido e, no meio a meio, o sabor mais caro
+function cardPrice(card) {
   const item = ITEMS.find((i) => i.id === card.dataset.id);
-  card.querySelector('.item-price').textContent = brl(TIERS[item.tier][select.value]);
+  if (!item.tier) return item.price;
+
+  const sizeKey = card.querySelector('.size-select').value;
+  let price = TIERS[item.tier][sizeKey];
+
+  const secondId = card.querySelector('.half-check').checked ? card.querySelector('.half-select').value : '';
+  if (secondId) {
+    const other = ITEMS.find((i) => i.id === secondId);
+    price = Math.max(price, TIERS[other.tier][sizeKey]);
+  }
+  return price;
+}
+
+panelEl.addEventListener('change', (e) => {
+  const card = e.target.closest('.item');
+  if (!card || !card.querySelector('.size-select')) return;
+
+  if (e.target.classList.contains('half-check')) {
+    const on = e.target.checked;
+    const halfSelect = card.querySelector('.half-select');
+    halfSelect.hidden = !on;
+    card.querySelector('.half-note').hidden = !on;
+    if (!on) halfSelect.selectedIndex = 0;
+  }
+
+  card.querySelector('.half-select').classList.remove('invalid');
+  card.querySelector('.item-price').textContent = brl(cardPrice(card));
 });
 
 /* ===== CARRINHO ===== */
@@ -231,12 +283,20 @@ try {
   cart = [];
 }
 
+// carrinhos salvos antes deste ajuste ainda trazem o número do cardápio no nome
+if (!Array.isArray(cart)) cart = [];
+cart = cart.map((c) => ({ ...c, name: String(c.name).replace(/(^|\+\s)\d+\.\s/g, '$1') }));
+
 const itemsEl = document.querySelector('#cart-items');
 const totalEl = document.querySelector('#cart-total');
 const countEl = document.querySelector('#cart-count');
 const checkoutEl = document.querySelector('#checkout');
 const clearEl = document.querySelector('#clear-cart');
 const notesEl = document.querySelector('#cart-notes');
+const nameEl = document.querySelector('#cart-name');
+const addressEl = document.querySelector('#cart-address');
+const addressWrap = document.querySelector('#address-wrap');
+const errorEl = document.querySelector('#cart-error');
 
 function save() {
   try {
@@ -248,8 +308,23 @@ function cartTotal() {
   return cart.reduce((sum, item) => sum + item.price * item.qty, 0);
 }
 
+function currentDelivery() {
+  const checked = document.querySelector('input[name="delivery"]:checked');
+  return checked ? checked.value : 'Entrega';
+}
+
 function updateWhatsappLink() {
-  const delivery = document.querySelector('input[name="delivery"]:checked');
+  // carrinho vazio: botão desativado e sem mensagem
+  if (cart.length === 0) {
+    checkoutEl.href = '#cart';
+    checkoutEl.setAttribute('aria-disabled', 'true');
+    return;
+  }
+  checkoutEl.removeAttribute('aria-disabled');
+
+  const delivery = currentDelivery();
+  const nome = nameEl.value.trim();
+  const endereco = addressEl.value.trim();
   const notes = notesEl.value.trim();
 
   let msg = 'Olá! Gostaria de fazer o seguinte pedido:\n\n';
@@ -257,7 +332,9 @@ function updateWhatsappLink() {
     msg += `• ${item.qty}x ${item.name} - ${brl(item.price * item.qty)}\n`;
   });
   msg += `\nTotal: ${brl(cartTotal())}`;
-  if (delivery) msg += `\nReceber por: ${delivery.value}`;
+  msg += `\n\nNome: ${nome}`;
+  msg += `\nReceber por: ${delivery}`;
+  if (delivery === 'Entrega') msg += `\nEndereço: ${endereco}`;
   if (notes) msg += `\nObservações: ${notes}`;
 
   checkoutEl.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
@@ -287,9 +364,7 @@ function render() {
   totalEl.textContent = brl(cartTotal());
   countEl.textContent = cart.reduce((sum, item) => sum + item.qty, 0);
 
-  const hasItems = cart.length > 0;
-  checkoutEl.style.display = hasItems ? 'inline-block' : 'none';
-  clearEl.style.display = hasItems ? 'inline-block' : 'none';
+  clearEl.style.display = cart.length > 0 ? 'inline-block' : 'none';
 
   updateWhatsappLink();
   save();
@@ -317,8 +392,59 @@ clearEl.addEventListener('click', () => {
   render();
 });
 
-notesEl.addEventListener('input', updateWhatsappLink);
-document.querySelectorAll('input[name="delivery"]').forEach((r) => r.addEventListener('change', updateWhatsappLink));
+function showError(message, field) {
+  errorEl.textContent = message;
+  errorEl.hidden = false;
+  if (field) {
+    field.classList.add('invalid');
+    field.focus();
+  }
+}
+
+function clearError() {
+  errorEl.hidden = true;
+  [nameEl, addressEl].forEach((f) => f.classList.remove('invalid'));
+}
+
+// endereço só é pedido quando a opção é Entrega
+function syncDeliveryFields() {
+  addressWrap.hidden = currentDelivery() !== 'Entrega';
+}
+
+// só deixa abrir o WhatsApp com pedido completo
+checkoutEl.addEventListener('click', (e) => {
+  clearError();
+
+  if (cart.length === 0) {
+    e.preventDefault();
+    showError('Seu carrinho está vazio. Adicione um item do cardápio para finalizar.');
+    return;
+  }
+  if (!nameEl.value.trim()) {
+    e.preventDefault();
+    showError('Informe seu nome para finalizar o pedido.', nameEl);
+    return;
+  }
+  if (currentDelivery() === 'Entrega' && !addressEl.value.trim()) {
+    e.preventDefault();
+    showError('Informe o endereço de entrega.', addressEl);
+  }
+});
+
+[nameEl, addressEl, notesEl].forEach((field) =>
+  field.addEventListener('input', () => {
+    clearError();
+    updateWhatsappLink();
+  })
+);
+
+document.querySelectorAll('input[name="delivery"]').forEach((r) =>
+  r.addEventListener('change', () => {
+    clearError();
+    syncDeliveryFields();
+    updateWhatsappLink();
+  })
+);
 
 // adicionar ao carrinho (funciona para os itens criados dinamicamente)
 panelEl.addEventListener('click', (e) => {
@@ -333,11 +459,29 @@ panelEl.addEventListener('click', (e) => {
   let key = item.id;
 
   if (item.tier) {
-    const sizeKey = card.querySelector('select').value;
+    const sizeKey = card.querySelector('.size-select').value;
     const size = SIZES.find((s) => s.key === sizeKey);
-    name = `${item.num}. ${item.name} - ${size.label}`;
-    price = TIERS[item.tier][sizeKey];
-    key = `${item.id}-${sizeKey}`;
+
+    if (card.querySelector('.half-check').checked) {
+      const halfSelect = card.querySelector('.half-select');
+      const other = ITEMS.find((i) => i.id === halfSelect.value);
+
+      if (!other) {
+        // falta escolher o 2º sabor: não adiciona e não rola até o carrinho
+        e.preventDefault();
+        halfSelect.classList.add('invalid');
+        halfSelect.focus();
+        return;
+      }
+
+      name = `${item.name} + ${other.name} (meio a meio) - ${size.label}`;
+      key = `${[item.id, other.id].sort().join('+')}-${sizeKey}`;
+    } else {
+      name = `${item.name} - ${size.label}`;
+      key = `${item.id}-${sizeKey}`;
+    }
+
+    price = cardPrice(card);
   }
 
   const existing = cart.find((c) => c.key === key);
@@ -349,4 +493,5 @@ panelEl.addEventListener('click', (e) => {
 
 /* ===== INÍCIO ===== */
 renderPanel('trad');
+syncDeliveryFields();
 render();

@@ -20,7 +20,7 @@
         <a href="#menu">Menu</a>
         <a href="#como-pedir">Como pedir</a>
         <a href="#cart">Carrinho</a>
-        <a href="#review">Avaliações</a>
+        
       </nav>
 
       <div class="icons">
@@ -110,66 +110,29 @@
       <div class="cart-box">
         <div id="cart-items"></div>
         <div class="cart-options">
+          <label for="cart-name" class="cart-label">Seu nome</label>
+          <input type="text" id="cart-name" class="cart-field" autocomplete="name" placeholder="Nome para o pedido" />
+
           <fieldset class="delivery">
             <legend>Como quer receber?</legend>
             <label><input type="radio" name="delivery" value="Entrega" checked /> Entrega</label>
             <label><input type="radio" name="delivery" value="Retirada" /> Retirada</label>
           </fieldset>
 
+          <div id="address-wrap">
+            <label for="cart-address" class="cart-label">Endereço de entrega</label>
+            <input type="text" id="cart-address" class="cart-field" autocomplete="street-address" placeholder="Rua, número, bairro e ponto de referência" />
+          </div>
+
           <label for="cart-notes" class="cart-label">Observações</label>
-          <textarea id="cart-notes" rows="3" placeholder="Borda recheada, adicionais, forma de pagamento, troco, endereço de entrega..."></textarea>
+          <textarea id="cart-notes" rows="3" placeholder="Borda recheada, adicionais, forma de pagamento, troco..."></textarea>
         </div>
 
         <div class="cart-total">Total: <span id="cart-total">R$ 0,00</span></div>
+        <p class="cart-error" id="cart-error" role="alert" hidden></p>
         <div class="cart-actions">
           <a href="#" id="checkout" class="btn" target="_blank" rel="noopener">Finalizar pedido no WhatsApp</a>
           <button type="button" id="clear-cart" class="btn btn-outline">Limpar carrinho</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- REVIEW / AVALIAÇÕES -->
-    <section class="review" id="review">
-      <h1 class="heading">O que nossos <span>clientes dizem</span></h1>
-
-      <div class="box-container">
-        <div class="box">
-          <p>Pizza de massa leve e bem crocante, chegou quentinha e no horário combinado. Já virou a pedida da família no fim de semana.</p>
-          <img class="user" src="images/cliente_1.jpg" alt="Foto do cliente Alon Pinheiro" />
-          <h3>Alon Pinheiro</h3>
-          <div class="stars">
-            <i><ion-icon name="star"></ion-icon></i>
-            <i><ion-icon name="star"></ion-icon></i>
-            <i><ion-icon name="star"></ion-icon></i>
-            <i><ion-icon name="star"></ion-icon></i>
-            <i><ion-icon name="star-half"></ion-icon></i>
-          </div>
-        </div>
-
-        <div class="box">
-          <p>Recheio generoso e ingredientes frescos. O combo com refrigerante 2L é ótimo para dividir e o preço vale muito a pena.</p>
-          <img class="user" src="images/cliente_2.jpg" alt="Foto do cliente João Lira" />
-          <h3>João Lira</h3>
-          <div class="stars">
-            <i><ion-icon name="star"></ion-icon></i>
-            <i><ion-icon name="star"></ion-icon></i>
-            <i><ion-icon name="star"></ion-icon></i>
-            <i><ion-icon name="star"></ion-icon></i>
-            <i><ion-icon name="star"></ion-icon></i>
-          </div>
-        </div>
-
-        <div class="box">
-          <p>Atendimento rápido pelo WhatsApp e pedido sempre certo. A Saborosa Lava é maravilhosa, recomendo demais.</p>
-          <img class="user" src="images/cliente_3.jpg" alt="Foto do cliente Daniel Porto" />
-          <h3>Daniel Porto</h3>
-          <div class="stars">
-            <i><ion-icon name="star"></ion-icon></i>
-            <i><ion-icon name="star"></ion-icon></i>
-            <i><ion-icon name="star"></ion-icon></i>
-            <i><ion-icon name="star"></ion-icon></i>
-            <i><ion-icon name="star-half"></ion-icon></i>
-          </div>
         </div>
       </div>
     </section>
